@@ -7,8 +7,8 @@ const navigation = [
     { slug: 'management', label: 'Artist management' },
   ] },
   { slug: 'events', label: 'Events', description: 'Out of the studio. Our music, brought to the stage.' },
-  { slug: 'about', label: 'About', description: 'Osman Meyredi and Jolene Prins. Music and entrepreneurship, together.' },
-  { slug: 'contact', label: 'Contact', description: 'Start a conversation with Meyredi Records.' },
+  { slug: 'about', label: 'Our Story', description: 'A multi-instrumentalist and producer. A strategist and storyteller. Under one roof, your music gets both.' },
+  { slug: 'contact', label: 'Contact', description: "Rough demo, finished track or just an idea? Send it over. Looking for a label? A producer? Need a bass line, drums or a guitar solo on your song? Or do you need someone to think along about your career? Tell us what you need, and we'll tell you honestly what we can do." },
 ];
 
 function descriptionContent(item) {
@@ -50,7 +50,7 @@ function renderNavigation(container, mobile) {
       const toggle = document.createElement('button');
       toggle.className = 'description-toggle';
       toggle.textContent = '+';
-      toggle.setAttribute('aria-label', 'About ' + item.label);
+      toggle.setAttribute('aria-label', 'Show details for ' + item.label);
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-controls', description.id);
       toggle.addEventListener('click', () => {
@@ -74,31 +74,55 @@ renderNavigation(document.querySelector('#mobile-links'), true);
 
 const menuButton = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.mobile-menu');
+const mobileNavigation = document.querySelector('.mobile-navigation');
 const main = document.querySelector('main');
 const brand = document.querySelector('.brand');
+const skipLink = document.querySelector('.skip-link');
+const footer = document.querySelector('.site-footer');
 
 function setMenu(open, restoreFocus = true) {
   document.body.classList.toggle('menu-open', open);
+  if (open) {
+    mobileNavigation.setAttribute('role', 'dialog');
+    mobileNavigation.setAttribute('aria-modal', 'true');
+    mobileNavigation.setAttribute('aria-label', 'Site navigation');
+  } else {
+    mobileNavigation.removeAttribute('role');
+    mobileNavigation.removeAttribute('aria-modal');
+    mobileNavigation.removeAttribute('aria-label');
+  }
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
   menu.inert = !open;
   menu.setAttribute('aria-hidden', String(!open));
   main.inert = open;
-  document.querySelector('.site-footer').inert = open;
+  footer.inert = open;
   brand.inert = open;
+  skipLink.inert = open;
   if (open) menu.querySelector('a').focus({ preventScroll: true });
   else if (restoreFocus) menuButton.focus({ preventScroll: true });
 }
 
 menuButton.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+skipLink.addEventListener('click', event => {
+  event.preventDefault();
+  main.focus({ preventScroll: true });
+  main.scrollIntoView({ block: 'start' });
+});
 document.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('click', () => {
     if (document.body.classList.contains('menu-open')) setMenu(false);
   });
 });
+function dismissDesktopDescriptions() {
+  document.querySelectorAll('.desktop-links .nav-item').forEach(row => row.classList.add('is-dismissed'));
+}
+
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
-    document.querySelectorAll('.desktop-links .nav-item').forEach(row => row.classList.add('is-dismissed'));
+    const description = document.activeElement.closest('.nav-description');
+    if (description) description.parentElement.querySelector('.nav-link').focus();
+    dismissDesktopDescriptions();
     if (document.body.classList.contains('menu-open')) setMenu(false);
   }
   if (event.key !== 'Tab' || !document.body.classList.contains('menu-open')) return;
@@ -120,10 +144,12 @@ function updateReviewRoute() {
   const isWorkPage = slug === 'work-with-us' && (!serviceSlug || !!service);
   const contactTopic = slug === 'contact' ? navigation.find(entry => entry.slug === 'work-with-us').services.find(entry => entry.slug === serviceSlug) : null;
   const isArtistProfile = slug === 'artists' && serviceSlug === 'osman-meyredi';
-  const isReleaseDetail = slug === 'releases' && serviceSlug === 'dance-with-this-mess';
+  const releaseTitle = slug === 'releases' && serviceSlug ? releaseCatalogue.showDetail(serviceSlug) : null;
+  const isReleaseDetail = !!releaseTitle;
   const isReleasesIndex = slug === 'releases' && !serviceSlug;
   const isArtistsIndex = slug === 'artists' && !serviceSlug;
   if (document.body.classList.contains('menu-open')) setMenu(false, false);
+  document.body.classList.toggle('home-header', !item);
   document.querySelectorAll('.nav-link').forEach(link => {
     if (link.dataset.slug === slug) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -143,10 +169,10 @@ function updateReviewRoute() {
   document.querySelector('.review-content').hidden = !item || isArtistsIndex || isArtistProfile || isReleasesIndex || isReleaseDetail || isWorkPage || isEventsIndex || isEventDetail || isAboutPage || isContactPage || isPrivacyPage;
   document.querySelector('#review-step').textContent = item ? 'Destination preview' : '01 — Header & navigation';
   const title = document.querySelector('#review-title');
-  if (item) title.textContent = service?.label || (slug === 'artists' && serviceSlug === 'osman-meyredi' ? 'Osman Meyredi' : slug === 'releases' && serviceSlug === 'dance-with-this-mess' ? 'Dance With This Mess' : slug === 'events' && serviceSlug === 'junes-night' ? 'June’s Night' : item.label);
+  if (item) title.textContent = service?.label || releaseTitle || (slug === 'artists' && serviceSlug === 'osman-meyredi' ? 'Osman Meyredi' : slug === 'events' && serviceSlug === 'junes-night' ? 'June’s Night' : item.label);
   else title.innerHTML = 'A place for<br><em>what’s next.</em>';
   document.querySelector('#review-description').textContent = item ? item.description : 'Explore the menu above. Each destination reveals a little more.';
-  document.querySelector('#review-note').textContent = item ? 'This destination will be designed in its scheduled phase. This review includes the homepage, Artists index, Osman Meyredi profile, Releases index, release detail, Work with us, Events index, June’s Night detail, About and Contact preview.' : 'Navigation review · Page designs follow in the next stages.';
+  document.querySelector('#review-note').textContent = item ? 'This destination will be designed in its scheduled phase. This review includes the homepage, Artists index, Osman Meyredi profile, Releases index, release detail, Work with us, Events index, June’s Night detail, Our Story and Contact preview.' : 'Navigation review · Page designs follow in the next stages.';
   if (contactTopic && !isContactPage) {
     title.textContent = contactTopic.label + ' enquiry';
     document.querySelector('#review-description').textContent = 'Selected topic: ' + contactTopic.label + '. The Contact form will be built in Stage 16. Nothing has been submitted.';
@@ -166,7 +192,7 @@ function updateReviewRoute() {
   if (isEventsIndex) document.title = 'Events · Meyredi Records';
   if (isWorkPage) document.title = 'Work with us · Meyredi Records';
   if (contactTopic && !isContactPage) document.title = contactTopic.label + ' enquiry · Meyredi Records';
-  if (isReleaseDetail) document.title = 'Dance With This Mess · Meyredi Records';
+  if (isReleaseDetail) document.title = releaseTitle + ' · Meyredi Records';
   if (isReleasesIndex) document.title = 'Releases · Meyredi Records';
   if (isArtistProfile) document.title = 'Osman Meyredi · Meyredi Records';
   if (isArtistsIndex) document.title = 'Artists · Meyredi Records';
@@ -184,16 +210,20 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#/work-with-us"]');
   if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
+    dismissDesktopDescriptions();
     updateReviewRoute();
   }
 });
-window.addEventListener('hashchange', updateReviewRoute);
+window.addEventListener('hashchange', () => {
+  dismissDesktopDescriptions();
+  updateReviewRoute();
+});
 window.matchMedia('(min-width: 851px)').addEventListener('change', event => {
   if (event.matches && document.body.classList.contains('menu-open')) setMenu(false, false);
 });
 updateReviewRoute();
 
-// Match the hero to the viewport space below the actual responsive header.
+// Keep space for the overlaid header within the viewport-height hero.
 const header = document.querySelector('.site-header');
 function updateHeaderHeight() {
   document.documentElement.style.setProperty('--header-height', header.getBoundingClientRect().height + 'px');
