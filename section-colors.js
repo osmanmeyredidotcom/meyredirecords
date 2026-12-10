@@ -4,7 +4,7 @@
 (() => {
   const home = document.querySelector('.home-sections');
   const release = document.querySelector('.release-section');
-  const artist = document.querySelector('.artist-section');
+  const audience = document.querySelector('#audience-photo');
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const paper = [233, 235, 230];
@@ -23,8 +23,8 @@
       previous = '';
       return;
     }
-    const intoRelease = blend(paper, stone, progress(release));
-    const color = blend(intoRelease, paper, progress(artist));
+    const intoRelease = blend(paper, stone, release.hidden ? 0 : progress(release));
+    const color = blend(intoRelease, paper, progress(audience));
     const value = `rgb(${color.map(channel => channel.toFixed(2)).join(', ')})`;
     if (value !== previous) root.style.setProperty('--scroll-surface', value);
     previous = value;
