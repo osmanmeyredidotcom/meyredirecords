@@ -3,8 +3,8 @@
    Keep collaborators distinct from the label roster when adding future records. */
 const releaseCatalogue = (() => {
   // Editorial order. Adding a record to the catalogue does not feature it automatically.
-  const homeReleaseSlugs = ['dance-with-this-mess'];
-  const profileReleaseSlug = 'dance-with-this-mess';
+  const homeReleaseSlugs = ['what-the-fo-extended-version'];
+  const profileReleaseSlug = 'what-the-fo-extended-version';
   const releases = [{
     slug: 'dance-with-this-mess',
     title: 'Dance With This Mess',
@@ -26,7 +26,29 @@ const releaseCatalogue = (() => {
       ['Spotify', 'https://open.spotify.com/track/2ZblIBbe38czfqQA94pxaT'],
       ['Apple Music', 'https://music.apple.com/nl/album/dance-with-this-mess/6821879627?i=6821879628&l=en-GB']
     ]
-  }];
+  },
+    {
+      "slug": "what-the-fo-extended-version",
+      "title": "What the Fo (Extended Version)",
+      "artist": "Osman Meyredi",
+      "artistRoute": "#/artists/osman-meyredi",
+      "format": "Single",
+      "date": "2026-12-11",
+      "artwork": "./assets/what-the-fo.jpg",
+      "label": "Meyredi Records",
+      "phonogram": "℗ 2026 Meyredi Records",
+      "platforms": [
+        [
+          "Apple Music",
+          "https://music.apple.com/nl/album/what-the-fo-extended-version/6840632393?i=6840632394&l=en-GB"
+        ],
+        [
+          "YouTube Music",
+          "https://music.youtube.com/watch?v=tPTqysqAJ_4"
+        ]
+      ]
+    },
+  ];
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const releaseBySlug = new Map(releases.map(release => [release.slug, release]));
   const dateFormat = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
@@ -98,14 +120,20 @@ const releaseCatalogue = (() => {
   function showDetail(slug) {
     const featured = releaseBySlug.get(slug);
     if (!featured) return null;
+    const catalogueLine = [featured.label, featured.catalogueNumber].filter(Boolean).map(escape).join(' / ');
+    const recordingLine = featured.phonogram || (featured.label ? '℗ ' + featured.date.slice(0,4) + ' ' + featured.label : '');
+    const caption = [recordingLine, featured.catalogueNumber].filter(Boolean).map(escape).join(' · ');
+    const story = featured.story ? `
+      <section class="release-story" aria-labelledby="release-story-title"><p class="section-eyebrow">The recording</p><h2 id="release-story-title">${escape(featured.artist)}</h2><p>${escape(featured.story)}</p><a class="text-link" href="${escape(featured.artistRoute)}">Meet ${escape(featured.artist)}</a></section>` : '';
+    const credits = featured.credits?.length ? `
+      <section class="release-credits" aria-labelledby="release-credits-title"><h2 id="release-credits-title">Credits</h2><dl>${featured.credits.map(credit => `<div class="release-credit"><dt>${escape(credit.name)}</dt><dd>${credit.roles.map(escape).join(' · ')}</dd></div>`).join('')}</dl></section>` : '';
     document.querySelector('.release-detail-page').innerHTML = `
-    <div class="release-detail-top"><p class="section-eyebrow">${escape(featured.label)} / ${escape(featured.catalogueNumber)}</p><a class="text-link" href="#/releases">Back to releases</a></div>
+    <div class="release-detail-top"><p class="section-eyebrow">${catalogueLine}</p><a class="text-link" href="#/releases">Back to releases</a></div>
     <div class="release-detail-opening">
-      <figure class="release-detail-sleeve">${artwork(featured)}<figcaption>℗ ${featured.date.slice(0,4)} ${escape(featured.label)} · ${escape(featured.catalogueNumber)}</figcaption></figure>
+      <figure class="release-detail-sleeve">${artwork(featured)}<figcaption>${caption}</figcaption></figure>
       <div class="release-detail-intro"><p class="section-eyebrow">${escape(featured.format)} / ${date(featured)}</p><h1 id="release-detail-title">${escape(featured.title)}</h1><p class="release-detail-artist">${artist(featured)}</p>${listening(featured)}</div>
     </div>
-    <div class="release-detail-notes"><section class="release-story" aria-labelledby="release-story-title"><p class="section-eyebrow">The recording</p><h2 id="release-story-title">${escape(featured.artist)}</h2><p>${escape(featured.story)}</p><a class="text-link" href="${escape(featured.artistRoute)}">Meet ${escape(featured.artist)}</a></section>
-    <section class="release-credits" aria-labelledby="release-credits-title"><h2 id="release-credits-title">Credits</h2><dl>${featured.credits.map(credit => `<div class="release-credit"><dt>${escape(credit.name)}</dt><dd>${credit.roles.map(escape).join(' · ')}</dd></div>`).join('')}</dl></section></div>`;
+    ${story || credits ? `<div class="release-detail-notes">${story}${credits}</div>` : ''}`;
     return featured.title;
   }
 
