@@ -4,15 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#E9EBE6">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Meyredi Records · homepage review</title>
-  <link rel="stylesheet" href="./styles.css?v=r06">
-  <link rel="stylesheet" href="./identity.css?v=r06">
-  <script src="./releases.js?v=r05" defer></script>
-  <script src="./events.js?v=r02" defer></script>
-  <script src="./contact.js" defer></script>
-  <script src="./navigation.js?v=r05" defer></script>
+  <title>Meyredi Records</title>
+  <link rel="stylesheet" href="./styles.css?v=r24">
+  <link rel="stylesheet" href="./identity.css?v=l04">
+  <link rel="stylesheet" href="./release-previews.css">
+  <link rel="stylesheet" href="./service-pages.css?v=r24">
+  <link rel="stylesheet" href="./event-pages.css?v=r18.1">
+  <script src="./site-content.js?v=l04" defer></script>
+  <script src="./artist-content.js?v=l04" defer></script>
+  <script src="./event-content.js?v=l04" defer></script>
+  <script src="./service-content.js?v=l04" defer></script>
+  <script src="./menu-content.js?v=l04" defer></script>
+  <script src="./release-content.js?v=l03" defer></script>
+  <script src="./releases.js?v=l04" defer></script>
+  <script src="./artists.js?v=l04" defer></script>
+  <script src="./events.js?v=l04" defer></script>
+  <script src="./work-services.js?v=l04" defer></script>
+  <script src="./editorial.js?v=l04" defer></script>
+  <script src="./navigation.js?v=l04" defer></script>
   <script src="./section-colors.js?v=r06" defer></script>
+  <script src="./release-previews.js?v=r24" defer></script>
+  <link rel="stylesheet" href="./launch.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +44,7 @@
         <div class="menu-background"></div>
         <div class="mobile-content">
           <nav aria-label="Mobile navigation"><ul id="mobile-links"></ul></nav>
-          <p class="mobile-caption">Independent music.<br> Personal commitment.</p>
+          <p class="mobile-caption" data-studio="header-copy-1">Independent music.<br> Personal commitment.</p>
         </div>
       </div>
     </div>
@@ -42,40 +54,41 @@
       <div class="hero-scene">
         <picture class="hero-media">
           <source media="(max-aspect-ratio: 4/5)" sizes="100vw"
-            srcset="./assets/founders-stairs-portrait-600.webp 600w, ./assets/founders-stairs-portrait-1080.webp 1080w"
+            srcset="./assets/founders-stairs-portrait-600.webp?v=colour 600w, ./assets/founders-stairs-portrait-1080.webp?v=colour 1080w"
             width="1080" height="1224">
-          <img class="hero-photo" src="./assets/founders-stairs-1920.webp" sizes="100vw"
-            srcset="./assets/founders-stairs-1280.webp 1280w, ./assets/founders-stairs-1920.webp 1920w, ./assets/founders-stairs-2560.webp 2560w"
-            alt="Osman Meyredi and Jolene Prins on the NDSM stairs in Amsterdam." width="1920" height="1281" fetchpriority="high">
+          <img class="hero-photo" src="./assets/founders-stairs-1920.webp?v=colour" sizes="100vw"
+            srcset="./assets/founders-stairs-1280.webp?v=colour 1280w, ./assets/founders-stairs-1920.webp?v=colour 1920w, ./assets/founders-stairs-2560.webp?v=colour 2560w"
+            alt="Osman Meyredi and Jolene Prins on the NDSM stairs in Amsterdam." width="1920" height="1281" fetchpriority="high" data-studio="home-hero-1">
         </picture>
         <div class="hero-copy">
-          <h1 id="hero-title">AI does our admin. <em>We do the music.</em></h1>
-          <p class="hero-services">Record label, music production &amp; artist management.</p>
-          <a class="hero-action" href="#/work-with-us">Work with us</a>
+          <h1 id="hero-title" data-studio="home-hero-2">AI does our admin. <em data-studio="home-hero-3">We do the music.</em></h1>
+          <p class="hero-services" data-studio="home-hero-4">Record label, music production &amp; artist management.</p>
+          <a class="hero-action" href="#/work-with-us" data-studio="home-hero-5">Work with us</a>
         </div>
       </div>
+      <p class="launch-photo-credit">Photo by Joyce van Doorn</p>
     </section>
     <div class="home-sections">
       <section class="who-we-are home-section" id="who-we-are" aria-labelledby="who-we-are-title">
         <div class="who-we-are-grid">
           <div class="who-we-are-statement">
-            <p class="section-eyebrow">Who we are</p>
-            <h2 id="who-we-are-title">A label looks after the release. A manager looks after the career. <span>We do both.</span></h2>
-            <p class="who-we-are-tagline">From your next single to where you’ll be in five years, under one roof.</p>
+            <p class="section-eyebrow" data-studio="home-intro-1">Who we are</p>
+            <h2 id="who-we-are-title" data-studio="home-intro-2">A label looks after the release. A manager looks after the career. <span data-studio="home-intro-3">We do both.</span></h2>
+            <p class="who-we-are-tagline" data-studio="home-intro-4">From your next single to where you’ll be in five years, under one roof.</p>
           </div>
           <div class="who-we-are-copy">
-            <p class="who-we-are-lead">Meyredi Records is an independent label and production house in Amsterdam. Independent means we answer to the music, not to a major. Human-made means exactly that: every note on our releases is played by a person.</p>
-            <p>We work in three ways. We produce: arranging, recording, mixing and mastering, with most of the band already in the building. We release: a small, selected catalogue where every record gets its own plan. And we manage: career direction, live opportunities, the right partners and fair business terms.</p>
-            <p>That’s the difference. A label asks how this song reaches its audience. A manager asks where this artist is going, and how to get there. At Meyredi Records, the song you record, the way it comes out and the step after it become one plan, made by people who know your music.</p>
-            <p>Take the whole route or just the part you need. Record with us and release elsewhere, bring us a finished track, or hand us the keys.</p>
-            <a class="who-we-are-action" href="#/contact">Have a song? Let’s talk</a>
+            <p class="who-we-are-lead" data-studio="home-intro-5">Meyredi Records is an independent label and production house in Amsterdam. Independent means we answer to the music, not to a major. Human-made means exactly that: every note on our releases is played by a person.</p>
+            <p data-studio="home-intro-6">We work in three ways. We produce: arranging, recording, mixing and mastering, with most of the band already in the building. We release: a small, selected catalogue where every record gets its own plan. And we manage: career direction, live opportunities, the right partners and fair business terms.</p>
+            <p data-studio="home-intro-7">That’s the difference. A label asks how this song reaches its audience. A manager asks where this artist is going, and how to get there. At Meyredi Records, the song you record, the way it comes out and the step after it become one plan, made by people who know your music.</p>
+            <p data-studio="home-intro-8">Take the whole route or just the part you need. Record with us and release elsewhere, bring us a finished track, or hand us the keys.</p>
+            <a class="who-we-are-action" href="#/contact" data-studio="home-intro-9">Have a song? Let’s talk</a>
           </div>
         </div>
       </section>
       <section class="release-section home-section" id="featured-release" aria-labelledby="release-heading">
         <div class="section-topline">
-          <h2 id="release-heading">Featured releases</h2>
-          <a class="text-link" href="#/releases">All releases</a>
+          <h2 id="release-heading" data-studio="home-features-1">Featured releases</h2>
+          <a class="text-link" href="#/releases" data-studio="home-features-2">All releases</a>
         </div>
         <div class="featured-release-list"></div>
       </section>
@@ -87,130 +100,301 @@
           <img src="./assets/osman-audience-1920.webp"
             srcset="./assets/osman-audience-1280.webp 1280w, ./assets/osman-audience-1920.webp 1920w"
             sizes="(max-aspect-ratio: 16/9) 178svh, 100vw" width="1920" height="1080"
-            alt="Osman Meyredi blowing a kiss to the audience." loading="lazy" decoding="async">
+            alt="Osman Meyredi blowing a kiss to the audience." loading="lazy" decoding="async" data-studio="home-photo-1">
         </picture>
+        <figcaption class="launch-photo-credit launch-photo-credit-light">Photo by Daniel Bradburn</figcaption>
       </figure>
       <section class="services-section home-section" id="services" aria-labelledby="services-heading">
-        <div class="section-topline"><span>03 / Work with us</span><a class="text-link" href="#/work-with-us">Explore our services</a></div>
-        <div class="services-intro"><h2 id="services-heading">Your music.<br> Our commitment.</h2><p>From developing a recording to releasing it and building a career. Work with us on one part of the journey, or several.</p></div>
+        <div class="section-topline"><span data-studio="home-services-1">Work with us</span><a class="text-link" href="#/work-with-us" data-studio="home-services-2">Explore our services</a></div>
+        <div class="services-intro">
+          <h2 id="services-heading" data-studio="home-services-3">Your music.<br> Our commitment.</h2>
+          <p data-studio="home-services-4">Work with us on one of these or all three. Record with us and release elsewhere, bring us a finished track, or let us take care of the whole route.</p>
+        </div>
         <div class="service-rows">
-          <a class="service-row" href="#/work-with-us/label"><span class="service-number">01</span><h3>Label/demo<br> submissions</h3><p>Bring us your finished music for consideration. We release and promote selected recordings, helping them find their audience.</p></a>
-          <a class="service-row" href="#/work-with-us/production"><span class="service-number">02</span><h3>Music<br> Production</h3><p>Turn an idea or song into a finished recording, with musical direction, arranging, recording, mixing and mastering.</p></a>
-          <a class="service-row" href="#/work-with-us/management"><span class="service-number">03</span><h3>Artist<br> management</h3><p>Shape your wider professional direction. Selective support with career planning, partners, opportunities and the business around your music.</p></a>
-        </div>
-      </section>
-      <section class="founders-section home-section" id="founders" aria-labelledby="founders-heading">
-        <div class="section-topline"><span>04 / Our Story</span><a class="text-link" href="#/about">Our Story</a></div>
-        <div class="founders-heading-row"><p class="section-eyebrow">An independent music business</p><h2 id="founders-heading">Built on music.<br> And entrepreneurship.</h2></div>
-        <div class="founders-layout">
-          <figure class="founders-figure">
-            <div class="founders-photo-reserved" role="img" aria-label="Space reserved for the supplied photograph of co-founders Jolene Prins and Osman Meyredi.">
-              <span class="reserved-label">Founders photograph</span>
-              <p>Jolene &amp; Osman</p>
-              <span class="reserved-note">Image space reserved for review</span>
-            </div>
-            <figcaption>Jolene Prins &amp; Osman Meyredi <span>Co-founders</span></figcaption>
-          </figure>
-          <div class="founders-story">
-            <p class="founders-lead">Musical expertise.<br> A shared commitment.</p>
-            <p>Osman develops and produces music. Jolene brings the business direction, coordinating releases, communication and promotion with the team.</p>
-            <p>Together, they help selected music find its identity and its audience, with artist management available where it fits.</p>
-            <a class="text-link" href="#/about">Our Story</a>
-          </div>
-        </div>
-        <div class="founder-profiles" aria-label="The co-founders">
-          <article class="founder-profile"><p class="founder-role-label">Co-founder / Artist management &amp; business</p><h3>Jolene Prins</h3><p>Business leadership, strategy, branding and intercultural collaboration.</p></article>
-          <article class="founder-profile"><p class="founder-role-label">Co-founder / Artist &amp; music production</p><h3>Osman Meyredi</h3><p>Composition, multiple instruments, music production and live performance.</p></article>
+          <a class="service-row" href="#/work-with-us/label" aria-labelledby="service-label-action service-label-title" data-studio="home-services-5">
+            <h3 id="service-label-title" data-studio="home-services-6">Label/demo<br> submissions</h3>
+            <p data-studio="home-services-7">We release a small, selected catalogue. Every record gets its own plan: distribution, artwork, playlist and press pitching, and promotion.</p>
+            <span class="service-action" id="service-label-action" data-studio="home-services-8">FIND OUT MORE</span>
+          </a>
+          <a class="service-row" href="#/work-with-us/production" aria-labelledby="service-production-action service-production-title" data-studio="home-services-9">
+            <h3 id="service-production-title" data-studio="home-services-10">Music<br> Production</h3>
+            <p data-studio="home-services-11">Full production, recording, mixing and mastering, or Osman on your track as a session musician. Take the whole package or just the part you need. With Osman playing almost every instrument, the whole band is in-house.</p>
+            <span class="service-action" id="service-production-action" data-studio="home-services-12">FIND OUT MORE</span>
+          </a>
+          <a class="service-row" href="#/work-with-us/management" aria-labelledby="service-management-action service-management-title" data-studio="home-services-13">
+            <h3 id="service-management-title" data-studio="home-services-14">Artist<br> management</h3>
+            <p data-studio="home-services-15">For artists we work with long term: career direction, live opportunities, the right partners and fair business terms.</p>
+            <span class="service-action" id="service-management-action" data-studio="home-services-16">FIND OUT MORE</span>
+          </a>
         </div>
       </section>
       <section class="event-section home-section" id="featured-event" aria-labelledby="event-heading">
-        <div class="section-topline"><span>05 / Events</span><a class="text-link" href="#/events">All events</a></div>
+        <div class="section-topline"><span data-studio="home-features-3">Events</span><a class="text-link" href="#/events" data-studio="home-features-4">All events</a></div>
         <article class="event-feature"></article>
       </section>
     </div>
     <section class="artists-page" hidden aria-labelledby="artists-page-title">
-      <div class="artists-page-heading"><div><p class="section-eyebrow">Meyredi Records</p><h1 id="artists-page-title">Artists</h1></div><a class="text-link" href="#/">Back to home</a></div>
-      <div class="artists-roster">
-        <article class="roster-card">
-          <a class="roster-image" href="#/artists/osman-meyredi" aria-label="View Osman Meyredi’s artist profile"><img src="./assets/osman-double-bass.jpg" alt="Osman Meyredi performing on double bass." width="1115" height="1600"></a>
-          <div class="roster-copy"><p class="section-eyebrow">Artist · Multi-instrumentalist · Producer</p><h2><a href="#/artists/osman-meyredi">Osman Meyredi</a></h2><p class="roster-intro">Multi-instrumentalist, songwriter and producer. Based in Amsterdam.</p><a class="text-link" href="#/artists/osman-meyredi">View artist</a></div>
-        </article>
-      </div>
+      <div class="artists-page-heading"><div><p class="section-eyebrow" data-studio="artists-page-1">Meyredi Records</p><h1 id="artists-page-title" data-studio="artists-page-2">Artists</h1></div><a class="text-link" href="#/" data-studio="artists-page-3">Back to home</a></div>
+      <ul class="artist-grid" role="list" aria-label="Artists and editorial features">
+        <li class="artist-grid-artist">
+          <a class="artist-tile artist-tile-photo" href="#/artists/osman-meyredi" aria-labelledby="artist-tile-osman-title">
+            <span class="artist-tile-label">Artist</span>
+            <h2 id="artist-tile-osman-title">Osman Meyredi</h2>
+          </a>
+        </li>
+        <li class="artist-grid-editorial" data-studio="artist-tiles-placement-1" data-position="1">
+          <a class="artist-tile artist-tile-demo" href="#/contact/demo" aria-labelledby="artist-tile-demo-title" aria-describedby="artist-tile-demo-description" data-studio="artist-tiles-1">
+            <span class="artist-tile-label" data-studio="artist-tiles-2">Demo submissions</span>
+            <div class="artist-tile-copy">
+              <h2 id="artist-tile-demo-title" data-studio="artist-tiles-3">Your name here?</h2>
+              <p id="artist-tile-demo-description" data-studio="artist-tiles-4">Send us a listening link. Rough and unfinished demos are welcome.</p>
+            </div>
+          </a>
+        </li>
+        <li class="artist-grid-editorial" data-studio="artist-tiles-placement-2" data-position="2">
+          <article class="artist-tile" aria-labelledby="artist-tile-hand-title">
+            <span class="artist-tile-label" data-studio="artist-tiles-5">Our approach</span>
+            <div class="artist-tile-copy">
+              <h2 id="artist-tile-hand-title" data-studio="artist-tiles-6">Made by hand</h2>
+              <p data-studio="artist-tiles-7">Every note on our releases is played by a human. We use AI for spreadsheets, not for songs.</p>
+            </div>
+          </article>
+        </li>
+        <li class="artist-grid-editorial" data-studio="artist-tiles-placement-3" data-position="3">
+          <a class="artist-tile artist-tile-session" href="#/work-with-us/production/parts" aria-labelledby="artist-tile-band-title" aria-describedby="artist-tile-band-description" data-studio="artist-tiles-8">
+            <span class="artist-tile-label" data-studio="artist-tiles-9">Session musicianship</span>
+            <div class="artist-tile-copy">
+              <h2 id="artist-tile-band-title" data-studio="artist-tiles-10">Need a band? Meet Osman.</h2>
+              <p id="artist-tile-band-description" data-studio="artist-tiles-11">Bass, drums, guitar, piano, keys. Our in-house band is one very busy man. Tell us what your song is missing.</p>
+            </div>
+          </a>
+        </li>
+        <li class="artist-grid-editorial" data-studio="artist-tiles-placement-4" data-position="4">
+          <a class="artist-tile artist-tile-photo artist-tile-studio" href="#/work-with-us/production" aria-labelledby="artist-tile-studio-title" aria-describedby="artist-tile-studio-description" data-studio="artist-tiles-12">
+            <span class="artist-tile-label" data-studio="artist-tiles-14">Music Production</span>
+            <div class="artist-tile-copy">
+              <h2 id="artist-tile-studio-title" data-studio="artist-tiles-15">The producer's chair</h2>
+              <p id="artist-tile-studio-description" data-studio="artist-tiles-16">Got the song but not the sound? We produce, arrange and record, from first idea to final master.</p>
+            </div>
+          </a>
+        </li>
+        <li class="artist-grid-editorial" data-studio="artist-tiles-placement-5" data-position="5">
+          <a class="artist-tile artist-tile-event" aria-labelledby="artist-tile-event-title" aria-describedby="artist-tile-event-description">
+            <span class="artist-tile-label" data-studio="artist-tiles-17">Save the date</span>
+            <div class="artist-tile-copy">
+              <h2 id="artist-tile-event-title" data-studio="artist-tiles-18">Label night, <time></time></h2>
+              <p id="artist-tile-event-description" data-studio="artist-tiles-19">June’s Night in Amsterdam. Save the date.</p>
+            </div>
+          </a>
+        </li>
+      </ul>
     </section>
     <section class="artist-profile-page" hidden aria-labelledby="profile-title">
-      <div class="profile-topline"><p class="section-eyebrow">Artists / Osman Meyredi</p><a class="text-link" href="#/artists">All artists</a></div>
+      <div class="profile-topline"><a class="text-link" href="#/artists">All artists</a></div>
       <div class="profile-opening">
-        <div class="profile-heading"><p class="section-eyebrow">Amsterdam, The Netherlands</p><h1 id="profile-title">Osman<br><em>Meyredi</em></h1><p class="profile-disciplines">Multi-instrumentalist.<br>Songwriter. Composer. Producer.</p><a class="text-link" href="https://osmanmeyredi.com/" target="_blank" rel="noopener noreferrer">Visit Osman Meyredi’s website<span class="sr-only"> (opens in a new tab)</span></a></div>
-        <figure class="profile-portrait"><img src="./assets/osman-double-bass.jpg" alt="Osman Meyredi performing on double bass." width="1115" height="1600"><figcaption>Osman Meyredi / Double bass</figcaption></figure>
+        <header class="profile-heading">
+          <p class="section-eyebrow">Multi-instrumentalist · Composer · Producer</p>
+          <h1 id="profile-title">Osman Meyredi</h1>
+        </header>
+        <div class="profile-biography">
+          <p class="profile-bio-lead">Most six-year-olds want a bike. Osman wanted music and he has kept hold of it ever since.</p>
+          <p>He grew up in Italy and is now based in Amsterdam. He spent seven years with the double bass and earned a Master's from the conservatorio in Trento, then took a second Master's at the Conservatorium van Amsterdam.</p>
+          <p>His road to the bass wasn't exactly straight. It started with a piano, until young Osman noticed his playing was missing the low end. His fix was to start drumming on his mom's couch. Soon he joined the local fanfare, got bored and moved on to guitar and bass. You can see a pattern forming. He still adds an instrument whenever a song asks for one.</p>
+          <p>He writes, composes, arranges and plays every instrument on his own records. None of the music comes from AI. He takes the long way on purpose.</p>
+          <p>He has played with a Blues Brothers member in Italy and with Ike Willis of Frank Zappa's band in the UK. He admits a radio interview made him more nervous than either of those shows.</p>
+          <p>His sound is modern and hard to put in a box. It runs from the piano-led <cite>"La Liberta del Mare"</cite> to the soft house of <cite>"What the Fo"</cite>. He co-founded Meyredi Records, a label built on the same idea: music made by people, played by hand.</p>
+          <nav class="profile-links" aria-label="Osman Meyredi’s website and social profiles">
+            <a class="text-link" href="https://www.osmanmeyredi.com/" target="_blank" rel="noopener noreferrer">Artist website<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-link" href="https://www.instagram.com/osman.meyredi/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-link" href="https://www.youtube.com/@osmanmeyredi" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-link" href="https://www.tiktok.com/@osmanmeyredi" target="_blank" rel="noopener noreferrer">TikTok<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-link" href="https://www.linkedin.com/in/osmanmeyredi/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="text-link" href="https://www.facebook.com/osmanmeyredimusic/" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+          </nav>
+        </div>
       </div>
-      <div class="profile-biography"><h2>Across instruments.<br><em>Between genres.</em></h2><div><p class="profile-bio-lead">Osman Meyredi is an Italian-born multi-instrumentalist, songwriter, composer, singer, music director and producer based in Amsterdam. He moves easily between instruments and genres, bringing different styles and influences together into songs that feel personal, honest and never quite predictable.</p><p>Trained as a classical double bassist, he has toured with Frank Zappa’s longtime vocalist Ike Willis and shared the stage with Blues Brothers saxophonist Blue Lou Marini.</p><p class="profile-label-note"><span class="section-eyebrow">With Meyredi Records</span>In October 2026 he co-launched his own label, Meyredi Records, starting with a reworked version of his single “Dance with this Mess”, a song that turns the chaos of life into a rhythm you can move to.</p></div></div>
       <section class="profile-music" aria-labelledby="profile-music-title"><div class="section-topline"><h2 id="profile-music-title">Selected music</h2><a class="text-link" href="#/releases">All releases</a></div><div class="profile-record"></div></section>
       <div class="profile-closing"><div></div><div><p class="section-eyebrow">Get in touch</p><h2>Enquiries</h2><a class="text-link" href="#/contact/bookings">Enquire about Osman Meyredi</a></div></div>
     </section>
     <section class="releases-page" hidden aria-labelledby="releases-page-title">
-      <div class="artists-page-heading"><div><p class="section-eyebrow">Meyredi Records</p><h1 id="releases-page-title">Releases</h1></div><a class="text-link" href="#/">Back to home</a></div>
-      <div class="release-catalogue"></div>
+      <div class="artists-page-heading">
+        <div><p class="section-eyebrow" data-studio="release-tiles-1">Meyredi Records</p><h1 id="releases-page-title" data-studio="release-tiles-2">Releases</h1></div>
+      </div>
+      <div class="release-catalogue">
+        <article class="catalogue-editorial" aria-labelledby="release-editorial-demo" data-studio="release-tiles-placement-1" data-position="1">
+          <a class="catalogue-tile catalogue-tile-demo" href="#/contact/demo" aria-labelledby="release-editorial-demo" data-studio="release-tiles-3">
+            <span class="catalogue-tile-label" data-studio="release-tiles-4">Demo submissions</span>
+            <h2 id="release-editorial-demo" data-studio="release-tiles-5">Your release here?</h2>
+          </a>
+        </article>
+        <article class="catalogue-editorial" aria-labelledby="release-editorial-sound" data-studio="release-tiles-placement-2" data-position="2">
+          <div class="catalogue-tile">
+            <span class="catalogue-tile-label" data-studio="release-tiles-6">Our sound</span>
+            <h2 id="release-editorial-sound" data-studio="release-tiles-7">Every genre.<br> Played by hand.</h2>
+          </div>
+        </article>
+        <article class="catalogue-editorial" aria-labelledby="release-editorial-production" data-studio="release-tiles-placement-3" data-position="3">
+          <a class="catalogue-tile catalogue-tile-production" href="#/work-with-us/production/parts" aria-labelledby="release-editorial-production" data-studio="release-tiles-8">
+            <span class="catalogue-tile-label" data-studio="release-tiles-9">Music Production</span>
+            <h2 id="release-editorial-production" data-studio="release-tiles-10">Your song needs one more part?</h2>
+          </a>
+        </article>
+      </div>
     </section>
     <section class="release-detail-page" hidden aria-labelledby="release-detail-title"></section>
     <section class="work-page" hidden aria-labelledby="work-title">
-      <div class="artists-page-heading"><div><p class="section-eyebrow">Meyredi Records</p><h1 id="work-title">Work with us</h1></div><a class="text-link" href="#/">Back to home</a></div>
-      <div class="work-opening"><div><h2>Your music.<br><em>Our commitment.</em></h2><p>Develop a recording, release finished music or shape your career. Work with us on one part of the journey, or several.</p></div><figure><img src="./assets/osman-studio.jpg" alt="Osman Meyredi singing and playing keys in the studio." width="1600" height="893"><figcaption>Osman Meyredi / Music production</figcaption></figure></div>
-      <nav class="work-jump-links" aria-label="Explore our services"><a href="#/work-with-us/label"><span>01</span>Label/demo submissions</a><a href="#/work-with-us/production"><span>02</span>Music Production</a><a href="#/work-with-us/management"><span>03</span>Artist management</a></nav>
-      <section class="work-service" id="work-label" tabindex="-1" aria-labelledby="work-label-title"><div class="work-service-heading"><p class="section-eyebrow">01 / Release &amp; promote</p><h2 id="work-label-title">Label/demo<br>submissions</h2><a class="text-link" href="#/contact/label">Discuss a release or demo</a></div><div class="work-service-body"><p class="work-lead">Finished music, ready for its next chapter.</p><p>We consider selected recordings for release and promotion through Meyredi Records. An artist can bring a finished single while continuing to work with their own manager on the wider career.</p><ul class="work-scope"><li>Release planning and distribution coordination</li><li>Artwork, credits and promotional content</li><li>Press outreach and radio pitches</li><li>Release-related income within the agreed arrangement</li></ul><p class="work-service-note">Submitting music is a request for consideration. Release support and artist management are separate arrangements.</p></div></section>
-      <section class="work-service work-production" id="work-production" tabindex="-1" aria-labelledby="work-production-title"><div class="work-service-heading"><p class="section-eyebrow">02 / Develop &amp; record</p><h2 id="work-production-title">Music<br>Production</h2><a class="text-link" href="#/contact/production">Discuss your recording</a></div><div class="work-service-body"><p class="work-lead">From an idea or song to a finished recording.</p><p>Osman Meyredi brings composition, multiple instruments and production together. Musical ideas can develop during the recording process, with outside collaborators involved where the project needs them.</p><ul class="work-scope"><li>Musical direction and arranging</li><li>Instruments and vocals</li><li>Recording and editing</li><li>Mixing and mastering</li></ul><p class="work-service-note">You can work with us on production and release independently or through another label. Share a music link and tell us where your project stands.</p></div></section>
-      <section class="work-service" id="work-management" tabindex="-1" aria-labelledby="work-management-title"><div class="work-service-heading"><p class="section-eyebrow">03 / Career &amp; business</p><h2 id="work-management-title">Artist<br>management</h2><a class="text-link" href="#/contact/management">Discuss artist management</a></div><div class="work-service-body"><p class="work-lead">A longer view of your career.</p><p>For a selective group of artists, management connects creative direction with business opportunities. Jolene Prins brings business leadership and strategy to the relationships, decisions and plans around the music.</p><ul class="work-scope"><li>Career planning, audiences and live opportunities</li><li>Finding partners, including booking representation</li><li>Evaluating offers, collaborations and negotiating terms</li><li>Coordinating teams and connecting releases with longer-term plans</li></ul><p class="work-service-note">The scope is set within a management agreement. Recordings can still be released and promoted by another label.</p></div></section>
-      <section class="work-arrangements" aria-labelledby="work-arrangements-title"><div><p class="section-eyebrow">Ways to work together</p><h2 id="work-arrangements-title">One project.<br>Or a longer conversation.</h2></div><div class="work-scenarios"><article><h3>Production only</h3><p>Develop your recording with us, then choose how and where you release it.</p></article><article><h3>A finished recording</h3><p>Submit existing music for consideration by the label.</p></article><article><h3>Production &amp; release</h3><p>Discuss both stages together, with the scope of each agreed for your project.</p></article><p class="work-arrangement-note">Career management can be discussed independently. Services are agreed individually, with external partners involved where appropriate.</p></div></section>
+      <div class="work-opening">
+        <div>
+          <p class="section-eyebrow" data-studio="work-page-1">Meyredi Records</p>
+          <h1 id="work-title" tabindex="-1" data-studio="work-page-2">Work with us</h1>
+          <p data-studio="work-page-3">Develop a recording, release finished music or shape your career. Work with us on one part of the journey, or several.</p>
+        </div>
+      </div>
+      <nav class="work-options" aria-label="Explore our services"></nav>
+      <section class="work-arrangements" aria-labelledby="work-arrangements-title">
+        <h2 id="work-arrangements-title" data-studio="work-page-4">Ways to work together</h2>
+        <p data-studio="work-page-5">Record with us and release elsewhere, bring a finished track for label consideration, or discuss production and release together. You can also explore artist management separately.</p>
+      </section>
     </section>
-    <section class="events-page" hidden aria-labelledby="events-page-title">
-      <div class="artists-page-heading"><div><p class="section-eyebrow">Meyredi Records</p><h1 id="events-page-title">Events</h1></div><a class="text-link" href="#/">Back to home</a></div>
-      <div class="events-introduction"><h2>Out of the studio.</h2><p></p></div>
-      <div class="events-programme"></div>
-    </section>
+    <section class="work-detail-page" hidden aria-labelledby="work-detail-title"></section>
+    <section class="events-page" hidden aria-labelledby="events-page-title"></section>
     <section class="event-detail-page" hidden aria-labelledby="event-detail-title"></section>
     <section class="about-page" hidden aria-labelledby="about-title">
-      <div class="artists-page-heading"><div><p class="section-eyebrow">Meyredi Records</p><h1 id="about-title">Our Story</h1></div><a class="text-link" href="#/">Back to home</a></div>
-      <div class="about-opening"><h2>An independent music business,<br><em>built on music and entrepreneurship.</em></h2><p>Meyredi Records brings together the musical expertise of Osman Meyredi and the business direction of Jolene Prins. Together, they develop recordings and give selected music a release strategy, an identity and a route to its audience.</p></div>
-      <figure class="about-founders-photo"><div class="founders-photo-reserved" role="img" aria-label="Space reserved for a joint photograph of co-founders Jolene Prins and Osman Meyredi."><span class="reserved-label">Founders photograph</span><p>Jolene &amp; Osman</p><span class="reserved-note">Image space reserved for review</span></div><figcaption>Jolene Prins &amp; Osman Meyredi <span>Co-founders</span></figcaption></figure>
-      <div class="about-founder-grid" aria-label="The co-founders"><article><p class="section-eyebrow">Co-founder</p><h2>Jolene Prins</h2><p class="about-founder-role">Artist management &amp; business</p><p class="about-expertise">Business leadership, strategy, branding and intercultural collaboration.</p><p>Jolene coordinates the business around the music, from release campaigns and promotional content to the relationships and opportunities that support an artist’s wider direction.</p></article><article><p class="section-eyebrow">Co-founder</p><h2>Osman Meyredi</h2><p class="about-founder-role">Artist &amp; music production</p><p class="about-expertise">Composition, multiple instruments, production and live performance.</p><p>Osman develops and produces recordings, bringing musical direction, arranging and performance into the creative process. He makes his own music and works with other artists on theirs.</p></article></div>
-      <section class="about-approach" aria-labelledby="about-approach-title"><div><p class="section-eyebrow">Working with artists</p><h2 id="about-approach-title">Personal commitment.</h2><a class="text-link" href="#/work-with-us">Work with us</a></div><div><p class="about-approach-lead">A recording, a release or a wider career. The relationship starts with what the artist needs.</p><p>Music production, label support and artist management are distinct roles. Artists can work with Meyredi Records on one part of the journey or several, with the scope agreed for each project.</p><p>Independent means ownership and control outside the major record companies. It leaves room to work with the right collaborators and partners.</p></div></section>
-      <div class="about-paths"><a class="text-link" href="#/releases">Discover our releases</a><a class="text-link" href="#/artists">Meet our artists</a></div>
+      <header class="about-header">
+        <div>
+          <p class="section-eyebrow" data-studio="story-1">Our Story</p>
+          <h1 id="about-title" tabindex="-1" data-studio="story-2">Music made by people. <span data-studio="story-3">For people.</span></h1>
+        </div>
+        <a class="text-link" href="#/" data-studio="story-4">Back to home</a>
+      </header>
+      <section class="about-opening" aria-labelledby="about-opening-title">
+        <div class="about-intro">
+          <h2 id="about-opening-title" data-studio="story-8">Musical expertise. <span data-studio="story-9">A shared commitment.</span></h2>
+          <p data-studio="story-10">Meyredi Records is an independent label and production house based in Amsterdam, The Netherlands, founded by Italian musician and producer Osman Meyredi and Dutch business leader Jolene Prins.</p>
+          <p data-studio="story-11">We write, produce, release and perform music made by human hands and voices, and we host live evenings where every guest feels seen. One roof, one team, from the first demo to the last encore.</p>
+          <p data-studio="story-12">With AI brought into our world, music can be generated in seconds. We think that makes human music worth more, not less. Meyredi Records is where people get to be fully human again: music made by people, and live evenings where every guest feels seen.</p>
+          <a class="about-action" href="#/work-with-us" data-studio="story-13">Work with us</a>
+        </div>
+      </section>
+      <section class="about-approach" aria-labelledby="about-approach-title">
+        <h2 id="about-approach-title" data-studio="story-14">Working with artists</h2>
+        <div>
+          <p data-studio="story-15">We are not looking for a roster of names. We are looking for a small number of long relationships. An artist who works with us gets two partners who both care: one who hears the music from the inside and one who knows how to build the business around it. We are honest from the first conversation, we keep our promises, and we stay with you beyond a single release.</p>
+          <p data-studio="story-16">Most artists juggle a producer, a label, a manager and a promoter who never talk to each other. At Meyredi Records it all happens in one place, by two people who talk every day.</p>
+        </div>
+      </section>
+      <section class="about-partners" aria-labelledby="about-partners-title">
+        <h2 id="about-partners-title" data-studio="story-17">The partners</h2>
+        <div class="about-founder-grid">
+          <article aria-labelledby="about-jolene-title">
+            <h3 id="about-jolene-title" data-studio="story-18">Jolene Prins</h3>
+            <p class="about-founder-role" data-studio="story-19">Co-founder, managing director and artist manager</p>
+            <p data-studio="story-20">Jolene leads the business side of Meyredi Records: strategy, branding, releases, partnerships and the artists she manages.</p>
+            <h4 data-studio="story-21">Leadership</h4>
+            <p data-studio="story-22">Jolene Prins co-founded THEY VISUALIZE VALUE and spent more than a decade co-leading the creative agency across Amsterdam and New Delhi. As managing director, she oversaw finance, operations, team development and client relationships. Her teams worked directly with founders and senior executives on how they communicate with investors and employees.</p>
+            <h4 data-studio="story-23">Strategy</h4>
+            <p data-studio="story-24">At Meyredi Records, she wrote the business plan and ran the release campaign for Osman Meyredi's single <a href="#/releases/dance-with-this-mess" data-studio="story-25"><cite data-studio="story-26">Dance With This Mess</cite></a>, covering release coordination, radio outreach and playlist pitching.</p>
+            <h4 data-studio="story-27">Branding</h4>
+            <p data-studio="story-28">As the label's business lead and Osman's artist manager, she shapes how audiences and booking partners first meet his work, from the visual identity of a release to the way his multi-instrumental live show is presented.</p>
+          </article>
+          <article aria-labelledby="about-osman-title">
+            <h3 id="about-osman-title" data-studio="story-29">Osman Meyredi</h3>
+            <p class="about-founder-role" data-studio="story-30">Co-founder, artist, producer and music director</p>
+            <p data-studio="story-31">Osman leads the musical side of Meyredi Records. As a songwriter and multi-instrumentalist, he records and performs his own music and works with other artists on songwriting, arrangements and production. He began playing piano by ear at six and went on to earn master’s degrees in Trento and Amsterdam.</p>
+            <h4 data-studio="story-32">Musical leadership</h4>
+            <p data-studio="story-33">As a music director, Osman Meyredi writes scores, leads rehearsals and guides musicians through recording sessions. His own live show gives that work a visible form. He sings and moves between piano, keyboards, electric guitar, percussion and double bass, building the arrangement in front of the audience.</p>
+            <h4 data-studio="story-34">Creative direction</h4>
+            <p data-studio="story-35">Osman shapes the sound of his records and his live shows. As a composer, arranger and multi-instrumentalist, he draws on jazz, funk, rock and classical music to give each song its own character. A piece can stand on piano alone or grow into a full arrangement for voice, guitars, keys, bass and drums. Across his releases, it’s his feel for melody and groove that holds the music together.</p>
+            <h4 data-studio="story-36">Production and artist development</h4>
+            <p data-studio="story-37">As the label’s artist and producer, he works with songwriters and bands at any stage of a recording. Sometimes an artist needs a single part. For a UK producer’s project, for example, Osman took on two roles. As music director, he shaped the arrangements across the tracks. As a keyboardist, he recorded his own parts. On other projects, he can co-write the song, arrange and record the instruments, then take the track through mixing and mastering. It’s just about what you need.</p>
+          </article>
+        </div>
+      </section>
+      <nav class="about-paths" aria-label="More from Meyredi Records">
+        <a class="text-link" href="#/releases" data-studio="story-38">Discover our releases</a>
+        <a class="text-link" href="#/artists" data-studio="story-39">Meet our artists</a>
+      </nav>
     </section>
     <section class="contact-page" hidden aria-labelledby="contact-title">
-      <div class="artists-page-heading"><div><p class="section-eyebrow">Contact Meyredi Records</p><h1 id="contact-title">Let’s talk.</h1></div><a class="text-link" href="#/">Back to home</a></div>
-      <div class="contact-layout"><div class="contact-introduction"><h2>Your music.<br><em>Your next step.</em></h2><p>Tell us about your recording, release, live event or wider plans. Choose a topic so we can understand where you’d like to begin.</p><p class="contact-link-note">Have music to share? Include a listening link with your message.</p><a class="text-link" href="#/work-with-us">Explore our services</a></div>
-      <form id="contact-form" class="contact-form" novalidate><p class="contact-preview-note" id="contact-preview-note">Review preview. Messages are not sent yet.</p><p class="contact-required">Fields marked * are required.</p>
-        <div class="contact-field-pair"><div class="contact-field"><label for="contact-name">Name *</label><input id="contact-name" name="name" autocomplete="name" required maxlength="150" aria-describedby="contact-name-error"><p class="field-error" id="contact-name-error" hidden></p></div><div class="contact-field"><label for="contact-email">Email *</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="contact-email-error"><p class="field-error" id="contact-email-error" hidden></p></div></div>
-        <div class="contact-field"><label for="contact-topic">Enquiry topic *</label><select id="contact-topic" name="topic" required aria-describedby="contact-topic-error"><option value="">Choose a topic</option><option value="management">Artist management</option><option value="production">Music Production</option><option value="label">Label/release/demo</option><option value="bookings">Bookings</option><option value="press">Press</option><option value="other">Other</option></select><p class="field-error" id="contact-topic-error" hidden></p></div>
-        <div class="contact-field"><label for="contact-message">Message *</label><textarea id="contact-message" name="message" rows="7" required maxlength="10000" aria-describedby="contact-message-error"></textarea><p class="field-error" id="contact-message-error" hidden></p></div>
-        <div class="contact-field"><label for="contact-link">Music or website link <span>(optional)</span></label><input id="contact-link" name="link" type="url" inputmode="url" maxlength="2000" aria-describedby="contact-link-hint contact-link-error"><p class="field-hint" id="contact-link-hint">Use a full link starting with https:// or http://.</p><p class="field-error" id="contact-link-error" hidden></p></div>
-        <p class="contact-privacy">Read our <a class="text-link" href="#/privacy">Privacy Policy</a>.</p><button class="contact-submit" type="submit" aria-describedby="contact-preview-note">Review enquiry</button><p id="contact-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-      </form></div>
+      <div class="artists-page-heading">
+        <div><p class="section-eyebrow" data-studio="contact-copy-1">Contact Meyredi Records</p><h1 id="contact-title" tabindex="-1" data-studio="contact-copy-2">Let’s talk.</h1></div>
+        <a class="text-link" href="#/" data-studio="contact-copy-3">Back to home</a>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-introduction">
+          <h2 data-studio="contact-copy-4">Get in touch by email</h2>
+          <p data-studio="contact-copy-5">Choose the address for your enquiry. The link opens your email app.</p>
+          <a class="text-link" href="#/privacy">Privacy notice</a>
+        </div>
+        <div class="contact-email-options" aria-label="Email addresses">
+          <section id="contact-hello" aria-labelledby="contact-hello-title">
+            <h3 id="contact-hello-title">General enquiries</h3>
+            <p>Production, management, bookings, press and label questions.</p>
+            <a class="text-link" href="mailto:hello@meyredirecords.com">hello@meyredirecords.com</a>
+          </section>
+          <section id="contact-demo" aria-labelledby="contact-demo-title">
+            <h3 id="contact-demo-title">Demo submissions</h3>
+            <p>Send a listening link and tell us a little about your music. Rough and finished demos are welcome.</p>
+            <a class="text-link" href="mailto:demo@meyredirecords.com">demo@meyredirecords.com</a>
+          </section>
+        </div>
+      </div>
     </section>
     <section class="privacy-page" hidden aria-labelledby="privacy-title">
-      <div class="artists-page-heading"><div><p class="section-eyebrow">Meyredi Records</p><h1 id="privacy-title">Privacy Policy</h1></div><a class="text-link" href="#/contact">Back to contact</a></div>
-      <div class="privacy-layout"><aside class="privacy-status"><p class="section-eyebrow">For review</p><p>Draft prepared<br><time datetime="2026-11-15">15 November 2026</time></p><p>Based on the client’s policy dated 27 October 2026.</p><p>Final publication date pending.</p></aside>
-      <article class="privacy-document" aria-label="Client privacy policy draft">
-      <aside class="privacy-draft-notice"><h2>Draft for review</h2><p>This policy is not ready for publication. Business details, privacy mailbox, providers, international processing, retention and demo review practices still require confirmation.</p><p>The draft uses info@meyredirecords.com consistently, following its opening and closing contact details. This mailbox has not been verified.</p><p>Current website preview: the enquiry form validates locally and sends nothing. No analytics, embedded music players or cookie storage are implemented in the site code. Music and early-bird links open external websites; mail links open your email application. Production hosting and email processing must be checked separately.</p></aside>
-      <p class="privacy-introduction">Meyredi Records respects your privacy. This policy explains how we handle personal information when you visit our website, contact us or submit music for consideration.</p>
-<section><h2>1. Who is responsible for your information?</h2><p>Meyredi Records operates within the sole proprietorship trading as Osman Meyredi.</p><p>The controller responsible for your personal information is:</p><p>Osman Meyredi trading as Osman Meyredi and Meyredi Records <br>Business address: Boeierstraat 18, 1086VD, The Netherlands<br>Chamber of Commerce number: 90876806 <br>Privacy contact: info@meyredirecords.com <br>Website: www.meyredirecords.com</p><p>If our business structure changes, we will update this policy and the controller’s details.</p></section><section><h2>2. What information do we collect?</h2><p>Depending on how you interact with us, we may process:</p><ul><li>Contact information: your name, email address, organisation and any telephone number you provide.</li><li>Enquiry information: your message, the services you are interested in and our correspondence with you.</li><li>Artist and demo information: your artist name, biography, music links, recordings, credits, collaborator details and other information you choose to submit.</li><li>Technical information: IP address, browser information, access times and security logs generated through the website and its service providers.</li><li>Cookie preferences: where a cookie consent tool is used.</li></ul><p>We collect information mainly from you. We may also receive information about you from a representative or collaborator who contacts us on your behalf.</p><p>Please share only information relevant to your enquiry or submission. Avoid sending identity documents, sensitive personal information or unnecessary information about other people.</p></section><section><h2>3. Why do we use your information?</h2><table><caption>Proposed purposes and legal bases</caption><thead><tr><th scope="col">Purpose</th><th scope="col">Legal basis</th></tr></thead><tbody><tr><td>Answering general enquiries and maintaining professional correspondence</td><td>Our legitimate interest in communicating with people interested in our business</td></tr><tr><td>Considering demos and potential release partnerships</td><td>Our legitimate interest in discovering music and assessing relevant collaborations</td></tr><tr><td>Preparing a proposal or taking steps towards an agreement you request</td><td>Taking steps at your request before entering into a contract</td></tr><tr><td>Handling enquiries on behalf of a company, band or another person</td><td>Our legitimate interest in conducting business with their representatives</td></tr><tr><td>Protecting the website and preventing spam or misuse</td><td>Our legitimate interest in maintaining a secure, reliable website</td></tr><tr><td>Meeting applicable legal requirements</td><td>Compliance with a legal obligation</td></tr><tr><td>Using optional tracking technologies, where applicable</td><td>Your consent</td></tr></tbody></table><p>When relying on legitimate interests, we consider the impact on your privacy and limit processing to what is reasonably necessary.</p><p>You do not have to submit information to us. However, without the relevant contact details or music links, we may be unable to respond or assess your submission.</p></section><section><h2>4. Demo submissions</h2><p>We use demo submissions to assess whether the music could be suitable for a release, production project or other relevant collaboration with Meyredi Records.</p><p>Access is limited to the people who need to review the submission, including Jolene Prins and Osman Meyredi. If an external reviewer is involved, we share only what is necessary and require appropriate confidentiality.</p><p>Submitting a demo does not subscribe you to marketing emails.</p><aside class="privacy-editor-note"><strong>Before publication</strong><p>Confirm before publication: demos are assessed by people, without solely automated acceptance or rejection decisions or automated profiling that produces significant effects.</p></aside></section><section><h2>5. Who receives your information?</h2><p>Where necessary, we use service providers for website hosting, email, contact forms, file storage, security and technical maintenance.</p><p>Our current providers are:</p><aside class="privacy-editor-note"><strong>Before publication</strong><p>List the actual providers and their functions, for example: website hosting, business email, form processing and cloud storage.</p></aside><p>These providers receive only the access needed for their work. Where they process personal information on our behalf, we put appropriate data-processing arrangements in place.</p><p>We may also share relevant information with professional advisers or authorities where necessary to meet legal obligations or establish, exercise or defend legal claims.</p><p>We do not sell your personal information.</p></section><section><h2>6. International processing</h2><aside class="privacy-editor-note"><strong>Before publication</strong><p>Complete after checking the providers: identify any processing outside the European Economic Area, the relevant countries, and the applicable safeguards. If there are no such transfers, state this instead.</p></aside><p>Where international transfers take place, we use an applicable legal transfer mechanism, such as a European Commission adequacy decision or appropriate contractual safeguards.</p><p>You can contact us for information about the safeguards relevant to your data and how to obtain a copy.</p></section><section><h2>7. How long do we keep your information?</h2><p>We keep personal information only for as long as necessary for the relevant purpose.</p><p>Our retention periods are:</p><ul><li>General enquiries: 12 months after the last meaningful contact.</li><li>Demos that do not lead to a collaboration: 6 months after assessment.</li><li>Ongoing collaborations: for the duration of the relationship, followed by the applicable legal retention period or a justified period for handling claims.</li><li>Website security logs: [confirm the hosting provider’s retention period].</li></ul><p>If we would like to retain a demo for longer for future consideration, we will explain this and establish an appropriate basis for doing so.</p></section><section><h2>8. Cookies, music players and external links</h2><aside class="privacy-editor-note"><strong>Before publication</strong><p>Insert the verified cookie and embedded-content details: provider, purpose, information collected, duration and whether consent is required. Link to a separate cookie notice if used.</p></aside><p>Where consent is required for optional cookies or similar technologies, we request it before activating them. You can change or withdraw your choices through [cookie settings link].</p><p>Our website may link to external music and social platforms. When you follow a link, that platform processes information according to its own privacy policy. Embedded players may also transmit information to their providers when loaded, as explained in our cookie information.</p></section><section><h2>9. How do we protect your information?</h2><p>We use appropriate technical and organisational measures to protect personal information against unauthorised access, loss and misuse. Access is restricted according to people’s responsibilities.</p></section><section><h2>10. Your rights</h2><p>Depending on the circumstances, you may ask us to:</p><ul><li>Give you access to your personal information.</li><li>Correct inaccurate or incomplete information.</li><li>Delete information we no longer have grounds to retain.</li><li>Restrict how we use your information.</li><li>Provide a portable copy of information where that right applies.</li><li>Stop processing based on legitimate interests, where your objection applies.</li></ul><p>Where processing relies on consent, you can withdraw it at any time. Withdrawal does not affect the lawfulness of processing before that withdrawal.</p><p>Contact info@meyredirecords.com to exercise your rights. We may request proportionate information to verify your identity.</p><p>We normally respond within one month. If a lawful extension is necessary, we will explain the reason and inform you within that first month.</p><p>You may also complain to the Dutch supervisory authority, the Autoriteit Persoonsgegevens, at autoriteitpersoonsgegevens.nl (https://www.autoriteitpersoonsgegevens.nl/), or to another competent supervisory authority.</p></section><section><h2>11. Changes and contact</h2><p>We update this policy when our activities or data practices change. The date at the top shows the latest revision.</p><p>For questions about this policy or your personal information, contact:</p><p>Meyredi Records <br>info@meyredirecords.com<br>Boeierstraat 18 1086VD Amsterdam</p></section>
-      <a class="text-link privacy-return" href="#/contact">Back to contact</a>
-      </article></div>
+      <div class="artists-page-heading">
+        <div><p class="section-eyebrow" data-studio="policy-1">Meyredi Records</p><h1 id="privacy-title" tabindex="-1" data-studio="policy-2">Privacy notice</h1></div>
+        <a class="text-link" href="#/contact" data-studio="policy-3">Back to contact</a>
+      </div>
+      <div class="privacy-layout launch-privacy">
+        <article class="privacy-document">
+          <h2>When you contact us</h2>
+          <p>The website opens your email app. When you send a message, Meyredi Records uses the details and links you share to respond or consider your demo. Email providers handle the message. We keep correspondence while it is needed for that purpose or to record agreed work.</p>
+          <p>For privacy questions or to ask about accessing, correcting or deleting your information, email <a href="mailto:hello@meyredirecords.com">hello@meyredirecords.com</a>.</p>
+          <h2>When you visit</h2>
+          <p>Vercel hosts the pages and receives technical information when your browser requests them. Audio previews play from this site. Music, social and event links take you to the relevant service.</p>
+          <p><a href="https://vercel.com/legal/privacy-notice">Vercel Privacy Notice</a></p>
+          <a class="text-link privacy-return" href="#/contact">Back to contact</a>
+        </article>
+      </div>
     </section>
-    <section class="review-content" hidden aria-labelledby="review-title">
-      <p class="review-step" id="review-step">01 — Header & navigation</p>
-      <h1 id="review-title">A place for<br> <em>what’s next.</em></h1>
-      <p class="review-description" id="review-description">Explore the menu above. Each destination reveals a little more.</p>
-      <p class="review-note" id="review-note">Navigation review · Page designs follow in the next stages.</p>
-      <a class="back-link" href="#/" hidden>Back to home</a>
+    <section class="missing-page" hidden aria-labelledby="missing-title">
+      <h1 id="missing-title">Page not found</h1>
+      <a class="text-link" href="#/">Back to home</a>
     </section>
   </main>
   <footer class="site-footer" aria-label="Meyredi Records footer">
     <div class="footer-main">
-      <div class="footer-identity"><a class="footer-brand" href="#/" aria-label="Meyredi Records home"><img src="./assets/meyredi-logo-white.png" alt="Meyredi Records" width="3508" height="1256" loading="lazy"></a><p>Independent music.<br>Personal commitment.</p></div>
-      <div class="footer-contact"><p class="section-eyebrow">Get in touch</p><a class="footer-email" href="mailto:hello@meyredirecords.com">hello@meyredirecords.com</a><a class="text-link footer-demo" href="mailto:demo@meyredirecords.com">Demo submissions</a></div>
-      <nav class="footer-navigation" aria-label="Footer navigation"><a href="#/artists">Artists</a><a href="#/releases">Releases</a><a href="#/work-with-us">Work with us</a><a href="#/events">Events</a><a href="#/about">Our Story</a><a href="#/contact">Contact</a></nav>
+      <div class="footer-identity">
+        <a class="footer-brand" href="#/" aria-label="Meyredi Records home"><img src="./assets/meyredi-logo-white.png" alt="Meyredi Records" width="3508" height="1256" loading="lazy" data-studio="footer-1"></a>
+        <p data-studio="footer-2">AI does our admin.<br>We do the music.</p>
+        <p class="footer-descriptor" data-studio="footer-3">Record label, Music Production &amp; Artist Management</p>
+      </div>
+      <div class="footer-contact"><p class="section-eyebrow" data-studio="footer-4">Get in touch</p><a class="footer-email" href="mailto:hello@meyredirecords.com">hello@meyredirecords.com</a><a class="text-link footer-demo" href="mailto:demo@meyredirecords.com" data-studio="footer-demo-label">Demo submissions</a></div>
+      <nav class="footer-navigation" aria-label="Footer navigation"><a href="#/artists" data-studio="footer-5">Artists</a><a href="#/releases" data-studio="footer-6">Releases</a><a href="#/work-with-us" data-studio="footer-7">Work with us</a><a href="#/events" data-studio="footer-8">Events</a><a href="#/about" data-studio="footer-9">Our Story</a><a href="#/contact" data-studio="footer-10">Contact</a></nav>
     </div>
-    <div class="footer-bottom"><span>Meyredi Records</span><a class="text-link" href="#/privacy">Privacy Policy</a></div>
+    <div class="footer-bottom"><span data-studio="footer-11">Meyredi Records</span><a class="text-link" href="#/privacy" data-studio="footer-12">Privacy notice</a></div>
   </footer>
+  <aside class="preview-player" id="preview-player" aria-label="Release preview player" hidden>
+    <audio preload="none"></audio>
+    <div class="preview-player-inner">
+      <button class="preview-button preview-player-toggle" type="button" aria-label="Play preview">
+        <span class="preview-icon" aria-hidden="true"></span>
+      </button>
+      <img class="preview-player-cover" alt="" width="44" height="44" hidden>
+      <div class="preview-player-track">
+        <a class="preview-player-title"></a>
+        <span class="preview-player-artist"></span>
+      </div>
+      <div class="preview-player-timeline">
+        <progress aria-label="Preview playback progress" max="30" value="0"></progress>
+        <span class="preview-player-time"></span>
+      </div>
+      <div class="preview-player-links"></div>
+      <button class="preview-player-close" type="button" aria-label="Close preview player">
+        <span aria-hidden="true">×</span>
+      </button>
+      <p class="preview-player-message" role="status" hidden></p>
+    </div>
+  </aside>
 </body>
 </html>

@@ -1,71 +1,35 @@
-/* Shared catalogue record: homepage, artist profile and Releases index.
-   Source: Osman website src/data/demo/content.ts, rel-dance-with-this-mess.
-   Keep collaborators distinct from the label roster when adding future records. */
+/* Shared catalogue renderer for the homepage, artist profile and Releases. */
 const releaseCatalogue = (() => {
-  // Editorial order. Adding a record to the catalogue does not feature it automatically.
-  const homeReleaseSlugs = ['what-the-fo-extended-version'];
-  const profileReleaseSlug = 'what-the-fo-extended-version';
-  const releases = [{
-    slug: 'dance-with-this-mess',
-    title: 'Dance With This Mess',
-    artist: 'Osman Meyredi',
-    artistRoute: '#/artists/osman-meyredi',
-    format: 'Single',
-    date: '2026-10-11',
-    artwork: './assets/dance-with-this-mess.jpg',
-    label: 'Meyredi Records',
-    catalogueNumber: 'MEY001D',
-    // Label launch sentence from Jolene's revised biography, page-copy.ts.
-    story: 'In October 2026 he co-launched his own label, Meyredi Records, starting with a reworked version of his single “Dance with this Mess”, a song that turns the chaos of life into a rhythm you can move to.',
-    credits: [
-      { name: 'Osman Meyredi', roles: ['main artist', 'lyricist', 'composer', 'bass guitar (electric)', 'guitar (electric)', 'keyboard', 'drums', 'vocal', 'background vocals', 'synthesiser'] },
-      { name: 'Meyredi Records', roles: ['pre-production', 'studio producer'] },
-      { name: 'hartmanmastering', roles: ['mastering engineer'] }
-    ],
-    platforms: [
-      ['Spotify', 'https://open.spotify.com/track/2ZblIBbe38czfqQA94pxaT'],
-      ['Apple Music', 'https://music.apple.com/nl/album/dance-with-this-mess/6821879627?i=6821879628&l=en-GB']
-    ]
-  },
-    {
-      "slug": "what-the-fo-extended-version",
-      "title": "What the Fo (Extended Version)",
-      "artist": "Osman Meyredi",
-      "artistRoute": "#/artists/osman-meyredi",
-      "format": "Single",
-      "date": "2026-12-11",
-      "artwork": "./assets/what-the-fo.jpg",
-      "label": "Meyredi Records",
-      "phonogram": "℗ 2026 Meyredi Records",
-      "platforms": [
-        [
-          "Spotify",
-          "https://open.spotify.com/track/7ugBLEmDqkoik36JmDy5KW"
-        ],
-        [
-          "Apple Music",
-          "https://music.apple.com/nl/album/what-the-fo-extended-version/6840632393?i=6840632394&l=en-GB"
-        ],
-        [
-          "YouTube Music",
-          "https://music.youtube.com/watch?v=tPTqysqAJ_4"
-        ]
-      ]
-    },
-  ];
+  const { homeReleaseSlugs, profileReleaseSlug, releases, previewOnly = false } = releaseContent;
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  const releaseBySlug = new Map(releases.map(release => [release.slug, release]));
+  const today = new Date().toISOString().slice(0,10);
+  const publishedReleases = releases
+    .filter(release => release.status === 'published' && (previewOnly || !release.date || release.date <= today))
+    .sort((a,b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title));
+  const releaseBySlug = new Map(publishedReleases.map(release => [release.slug, release]));
   const dateFormat = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
   const route = release => '#/releases/' + release.slug;
-  const artwork = release => `<img src="${escape(release.artwork)}" alt="${escape(release.title)} cover artwork" width="1000" height="1000" loading="lazy">`;
-  const listening = (release, className = 'platforms') => {
+  const artwork = release => release.artwork
+    ? `<img src="${escape(release.artwork)}" alt="${escape(release.artworkAlt || release.title + ' cover artwork')}" width="1200" height="1200" loading="lazy">`
+    : '<span class="release-artwork-unavailable">Artwork unavailable</span>';
+  const listening = (release, className = 'platforms', label = 'Listen on') => {
     const links = (release.platforms || []).filter(([name, url]) => name && /^https:\/\//i.test(url));
-    return links.length ? `<div class="${className}"><p>Listen on</p>${links.map(([name, url]) =>
+    return links.length ? `<div class="${className}"><p>${label}</p>${links.map(([name, url]) =>
       `<a class="text-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(name)}<span class="sr-only"> (opens in a new tab)</span></a>`
     ).join('')}</div>` : '';
   };
-  const artist = release => `<a class="release-artist-link" href="${escape(release.artistRoute)}">${escape(release.artist)}</a>`;
-  const date = release => `<time datetime="${escape(release.date)}">${dateFormat.format(new Date(release.date))}</time>`;
+  const artist = release => release.artistRoute && (!studioContent.artists || studioContent.artists.some(artist => '#/artists/' + artist.slug === release.artistRoute))
+    ? `<a class="release-artist-link" href="${escape(release.artistRoute)}">${escape(release.artist)}</a>`
+    : escape(release.artist);
+  const date = release => release.date ? `<time datetime="${escape(release.date)}">${dateFormat.format(new Date(release.date))}</time>` : '';
+  const metadata = (release, divider) => [escape(release.format || ''), date(release)].filter(Boolean).join(divider);
+  const previewButton = (release, withText = false) => `
+    <button class="preview-button${withText ? ' release-preview-button' : ''}" type="button"
+      data-release-preview="${escape(release.slug)}" aria-controls="preview-player"
+      aria-label="Play preview of ${escape(release.title)}">
+      <span class="preview-icon" aria-hidden="true"></span>
+      ${withText ? '<span class="preview-button-label">Play preview</span>' : ''}
+    </button>`;
 
   function animateFeaturedSleeves(list) {
     const visuals = list.querySelectorAll('.featured-release-visual');
@@ -122,23 +86,54 @@ const releaseCatalogue = (() => {
   }
 
   function showDetail(slug) {
-    const featured = releaseBySlug.get(slug);
-    if (!featured) return null;
-    const catalogueLine = [featured.label, featured.catalogueNumber].filter(Boolean).map(escape).join(' / ');
-    const recordingLine = featured.phonogram || (featured.label ? '℗ ' + featured.date.slice(0,4) + ' ' + featured.label : '');
-    const caption = [recordingLine, featured.catalogueNumber].filter(Boolean).map(escape).join(' · ');
-    const story = featured.story ? `
-      <section class="release-story" aria-labelledby="release-story-title"><p class="section-eyebrow">The recording</p><h2 id="release-story-title">${escape(featured.artist)}</h2><p>${escape(featured.story)}</p><a class="text-link" href="${escape(featured.artistRoute)}">Meet ${escape(featured.artist)}</a></section>` : '';
-    const credits = featured.credits?.length ? `
-      <section class="release-credits" aria-labelledby="release-credits-title"><h2 id="release-credits-title">Credits</h2><dl>${featured.credits.map(credit => `<div class="release-credit"><dt>${escape(credit.name)}</dt><dd>${credit.roles.map(escape).join(' · ')}</dd></div>`).join('')}</dl></section>` : '';
-    document.querySelector('.release-detail-page').innerHTML = `
-    <div class="release-detail-top"><p class="section-eyebrow">${catalogueLine}</p><a class="text-link" href="#/releases">Back to releases</a></div>
-    <div class="release-detail-opening">
-      <figure class="release-detail-sleeve">${artwork(featured)}<figcaption>${caption}</figcaption></figure>
-      <div class="release-detail-intro"><p class="section-eyebrow">${escape(featured.format)} / ${date(featured)}</p><h1 id="release-detail-title">${escape(featured.title)}</h1><p class="release-detail-artist">${artist(featured)}</p>${listening(featured)}</div>
-    </div>
-    ${story || credits ? `<div class="release-detail-notes">${story}${credits}</div>` : ''}`;
-    return featured.title;
+    const release = releaseBySlug.get(slug);
+    const page = document.querySelector('.release-detail-page');
+    const back = '<div class="release-detail-top"><a class="text-link" href="#/releases">Back to releases</a></div>';
+    if (!release) {
+      const title = 'Release not found';
+      page.innerHTML = `${back}
+        <div class="release-not-found">
+          <h1 id="release-detail-title">${title}</h1>
+          <p>Browse the releases available from Meyredi Records.</p>
+        </div>`;
+      return title;
+    }
+
+    const details = metadata(release, ' <span aria-hidden="true">·</span> ');
+    const caption = [release.phonogram, release.catalogueNumber, release.artworkCredit].filter(Boolean).map(escape).join(' · ');
+    const platforms = listening(release, 'release-detail-platforms');
+    const preview = release.preview?.src ? `<div class="release-detail-preview">${previewButton(release, true)}</div>` : '';
+    const story = release.story ? `
+      <section class="release-story" aria-labelledby="release-story-title">
+        <h2 id="release-story-title">The recording</h2>
+        <p>${escape(release.story)}</p>
+      </section>` : '';
+    const credits = release.credits?.length ? `
+      <section class="release-credits" aria-labelledby="release-credits-title">
+        <h2 id="release-credits-title">Credits</h2>
+        <dl>${release.credits.map(credit => `
+          <div class="release-credit">
+            <dt>${escape(credit.name)}</dt>
+            <dd>${credit.roles.map(escape).join(' · ')}</dd>
+          </div>`).join('')}
+        </dl>
+      </section>` : '';
+
+    page.innerHTML = `${back}
+      <div class="release-detail-opening">
+        <header class="release-detail-intro">
+          ${details ? `<p class="section-eyebrow">${details}</p>` : ''}
+          <h1 id="release-detail-title">${escape(release.title)}</h1>
+          <p class="release-detail-artist">${artist(release)}</p>
+        </header>
+        <figure class="release-detail-sleeve">
+          ${artwork(release)}
+          ${caption ? `<figcaption>${caption}</figcaption>` : ''}
+        </figure>
+        ${preview || platforms || story ? `<div class="release-detail-info">${preview}${platforms}${story}</div>` : ''}
+      </div>
+      ${credits}`;
+    return release.title;
   }
 
   const featuredList = document.querySelector('.featured-release-list');
@@ -153,7 +148,7 @@ const releaseCatalogue = (() => {
         </div>
       </div>
       <div class="featured-release-copy">
-        <p class="featured-release-meta">${escape(release.format)} <span aria-hidden="true">·</span> ${date(release)}</p>
+        <p class="featured-release-meta">${metadata(release, ' <span aria-hidden="true">·</span> ')}</p>
         <h3>${escape(release.title)}</h3>
         <p class="featured-release-artist">${artist(release)}</p>
         <a class="featured-release-action" href="${route(release)}" aria-label="View release: ${escape(release.title)}">View release</a>
@@ -162,14 +157,41 @@ const releaseCatalogue = (() => {
     </article>`).join('');
   animateFeaturedSleeves(featuredList);
 
-  const profileRelease = releaseBySlug.get(profileReleaseSlug);
-  if (profileRelease) document.querySelector('.profile-record').innerHTML = `
-    <a href="${route(profileRelease)}" aria-label="View ${escape(profileRelease.title)}">${artwork(profileRelease)}</a>
-    <div><p class="section-eyebrow">${escape(profileRelease.format)} / ${date(profileRelease)}</p><h3>${escape(profileRelease.title)}</h3><p>${artist(profileRelease)}</p>${listening(profileRelease)}</div>`;
-  document.querySelector('.release-catalogue').innerHTML = [...releases].sort((a,b) => b.date.localeCompare(a.date)).map(release => `
-    <article class="catalogue-record" aria-labelledby="catalogue-${release.slug}">
-      <a class="catalogue-artwork" href="${route(release)}" aria-label="View ${escape(release.title)}">${artwork(release)}</a>
-      <div class="catalogue-copy"><p class="section-eyebrow">${release.format} / ${date(release)}</p><h2 id="catalogue-${release.slug}"><a href="${route(release)}">${escape(release.title)}</a></h2><p class="catalogue-artist">${artist(release)}</p><a class="text-link catalogue-details" href="${route(release)}">Explore release</a>${listening(release)}</div>
-    </article>`).join('');
-  return { showDetail };
+  function profileCards(artistSlug, featured, includeAssociated = true) {
+    const ids = new Set([featured,...(releaseContent.profileFeatures?.[artistSlug] || [])].filter(Boolean));
+    const selected = [...ids].map(id=>releaseBySlug.get(id)).filter(Boolean);
+    const associated = includeAssociated ? publishedReleases.filter(item =>
+      item.artistRoute === '#/artists/' + artistSlug && !ids.has(item.slug)
+    ) : [];
+    return [...selected,...associated].map(release => `
+      <div class="profile-release-entry">
+        <a href="${route(release)}" aria-label="View ${escape(release.title)}">${artwork(release)}</a>
+        <div><p class="section-eyebrow">${metadata(release, ' / ')}</p><h3>${escape(release.title)}</h3><p>${artist(release)}</p>${listening(release)}</div>
+      </div>`).join('');
+  }
+  const profileList = document.querySelector('.profile-record');
+  profileList.innerHTML = profileCards('osman-meyredi', profileReleaseSlug, false);
+  const catalogueCards = publishedReleases.map(release => {
+    const titleId = `catalogue-${escape(release.slug)}`;
+    const details = metadata(release, ' <span aria-hidden="true">·</span> ');
+    const hasPreview = Boolean(release.preview?.src);
+    return `
+    <article class="catalogue-record" aria-labelledby="${titleId}"${hasPreview ? ` data-preview-tile="${escape(release.slug)}"` : ''}>
+      <a class="catalogue-release-link" href="${route(release)}" aria-labelledby="${titleId}">
+        <div class="catalogue-artwork">
+          ${hasPreview && release.artwork ? '<span class="catalogue-preview-vinyl" aria-hidden="true"></span>' : ''}
+          ${artwork(release)}
+        </div>
+        <h2 id="${titleId}">${escape(release.title)}</h2>
+      </a>
+      ${hasPreview ? `<div class="catalogue-preview-controls">${previewButton(release)}</div>` : ''}
+      <p class="catalogue-artist">${artist(release)}</p>
+      ${details ? `<p class="catalogue-meta">${details}</p>` : ''}
+      ${listening(release, 'catalogue-platforms')}
+    </article>`;
+  });
+  const catalogue = document.querySelector('.release-catalogue');
+  catalogue.insertAdjacentHTML('afterbegin', catalogueCards.slice(0,3).join(''));
+  catalogue.insertAdjacentHTML('beforeend', catalogueCards.slice(3).join(''));
+  return { showDetail, profileCards, getRelease: slug => releaseBySlug.get(slug), listening };
 })();

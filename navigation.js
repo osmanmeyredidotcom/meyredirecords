@@ -1,15 +1,11 @@
-const navigation = [
-  { slug: 'artists', label: 'Artists', description: 'The artists behind the music. Their stories and releases.' },
-  { slug: 'releases', label: 'Releases', description: 'Independent music. Discover our releases and find your way to listen.' },
-  { slug: 'work-with-us', label: 'Work with us', description: 'Your music. Its next chapter.', services: [
-    { slug: 'label', label: 'Label/demo submissions' },
-    { slug: 'production', label: 'Music Production' },
-    { slug: 'management', label: 'Artist management' },
-  ] },
-  { slug: 'events', label: 'Events', description: 'Out of the studio. Our music, brought to the stage.' },
-  { slug: 'about', label: 'Our Story', description: 'A multi-instrumentalist and producer. A strategist and storyteller. Under one roof, your music gets both.' },
-  { slug: 'contact', label: 'Contact', description: "Rough demo, finished track or just an idea? Send it over. Looking for a label? A producer? Need a bass line, drums or a guitar solo on your song? Or do you need someone to think along about your career? Tell us what you need, and we'll tell you honestly what we can do." },
-];
+const navigation = (studioContent.menu || menuContent).map(item => ({
+  ...item, services: item.slug === 'work-with-us' ? workServices.services : null
+}));
+
+for (const item of navigation) {
+  const link = document.querySelector('.footer-navigation a[href="#/' + item.slug + '"]');
+  if (link && studioContent.menu && !Object.hasOwn(studioContent.fragments || {}, link.dataset.studio + '|text0')) link.textContent = item.label;
+}
 
 function descriptionContent(item) {
   const description = document.createElement('p');
@@ -21,7 +17,7 @@ function descriptionContent(item) {
     links.className = 'service-links';
     item.services.forEach(service => {
       const link = document.createElement('a');
-      link.href = '#/' + item.slug + '/' + service.slug;
+      link.href = workServices.route(service);
       link.textContent = service.label;
       links.append(link);
     });
@@ -79,6 +75,7 @@ const main = document.querySelector('main');
 const brand = document.querySelector('.brand');
 const skipLink = document.querySelector('.skip-link');
 const footer = document.querySelector('.site-footer');
+const previewPanel = document.querySelector('#preview-player');
 
 function setMenu(open, restoreFocus = true) {
   document.body.classList.toggle('menu-open', open);
@@ -97,6 +94,7 @@ function setMenu(open, restoreFocus = true) {
   menu.setAttribute('aria-hidden', String(!open));
   main.inert = open;
   footer.inert = open;
+  previewPanel.inert = open;
   brand.inert = open;
   skipLink.inert = open;
   if (open) menu.querySelector('a').focus({ preventScroll: true });
@@ -132,78 +130,77 @@ document.addEventListener('keydown', event => {
   focusable[(index + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length].focus();
 });
 
-function updateReviewRoute() {
-  const [slug, serviceSlug] = location.hash.replace(/^#\//, '').split('/');
-  const item = navigation.find(entry => entry.slug === slug) || (slug === 'privacy' ? {label:'Privacy Policy', description:'Client privacy policy draft for review.'} : null);
-  const service = item?.services?.find(entry => entry.slug === serviceSlug);
-  const isPrivacyPage = slug === 'privacy' && !serviceSlug;
-  const isContactPage = slug === 'contact';
-  const isAboutPage = slug === 'about' && !serviceSlug;
-  const isEventDetail = slug === 'events' && serviceSlug === 'junes-night';
-  const isEventsIndex = slug === 'events' && !serviceSlug;
-  const isWorkPage = slug === 'work-with-us' && (!serviceSlug || !!service);
-  const contactTopic = slug === 'contact' ? navigation.find(entry => entry.slug === 'work-with-us').services.find(entry => entry.slug === serviceSlug) : null;
-  const isArtistProfile = slug === 'artists' && serviceSlug === 'osman-meyredi';
-  const releaseTitle = slug === 'releases' && serviceSlug ? releaseCatalogue.showDetail(serviceSlug) : null;
-  const isReleaseDetail = !!releaseTitle;
-  const isReleasesIndex = slug === 'releases' && !serviceSlug;
-  const isArtistsIndex = slug === 'artists' && !serviceSlug;
+function updateRoute() {
+  const { hash } = location;
+  const isRoute = hash.startsWith('#/');
+  const [slug, detail, ...tail] = isRoute ? hash.slice(2).replace(/\/+$/, '').split('/') : [''];
+  const hasExtraPath = tail.length > 0;
+  const isHome = !slug && !detail && !hasExtraPath;
+  const isPrivacy = slug === 'privacy' && !detail && !hasExtraPath;
+  const isContact = slug === 'contact';
+  const isAbout = slug === 'about' && !detail && !hasExtraPath;
+  const eventTitle = slug === 'events' && detail && !hasExtraPath ? labelEvents.showDetail(detail) : null;
+  const isEventsIndex = slug === 'events' && !detail && !hasExtraPath;
+  const artistTitle = slug === 'artists' && detail && !hasExtraPath ? artistProfiles.showDetail(detail, labelEvents) : null;
+  const isArtistsIndex = slug === 'artists' && !detail && !hasExtraPath;
+  const isWorkOverview = slug === 'work-with-us' && !detail && !hasExtraPath;
+  const isProductionParts = slug === 'work-with-us' && detail === 'production'
+    && tail.length === 1 && tail[0] === 'parts';
+  const workTitle = slug === 'work-with-us' && !isWorkOverview
+    ? workServices.showDetail(hasExtraPath && !isProductionParts ? null : detail)
+    : null;
+  const isReleasesIndex = slug === 'releases' && !detail && !hasExtraPath;
+  const releaseTitle = slug === 'releases' && !isReleasesIndex
+    ? releaseCatalogue.showDetail(hasExtraPath ? null : detail)
+    : null;
+
+  const [, selector, title] = [
+    [isHome, '.home-opening', ''],
+    [isArtistsIndex, '.artists-page', 'Artists'],
+    [artistTitle, '.artist-profile-page', artistTitle],
+    [isReleasesIndex, '.releases-page', 'Releases'],
+    [releaseTitle, '.release-detail-page', releaseTitle],
+    [isWorkOverview, '.work-page', 'Work with us'],
+    [workTitle, '.work-detail-page', workTitle],
+    [isEventsIndex, '.events-page', 'Events'],
+    [eventTitle, '.event-detail-page', eventTitle],
+    [isAbout, '.about-page', 'Our Story'],
+    [isContact, '.contact-page', 'Contact'],
+    [isPrivacy, '.privacy-page', 'Privacy notice']
+  ].find(([matches]) => matches) || [true, '.missing-page', 'Page not found'];
+
+  const view = main.querySelector(selector);
+  if (selector === '.missing-page') {
+    const link = view.querySelector('a');
+    const label = navigation.find(item => item.slug === slug)?.label || (slug === 'privacy' ? 'Privacy notice' : '');
+    link.href = label ? '#/' + slug : '#/';
+    link.textContent = 'Back to ' + (label || 'home');
+  }
   if (document.body.classList.contains('menu-open')) setMenu(false, false);
-  document.body.classList.toggle('home-header', !item);
+  document.body.classList.toggle('home-header', isHome);
   document.querySelectorAll('.nav-link').forEach(link => {
-    if (link.dataset.slug === slug) link.setAttribute('aria-current', 'page');
+    if (selector !== '.missing-page' && link.dataset.slug === slug) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  document.querySelector('.home-opening').hidden = !!item;
-  document.querySelector('.home-sections').hidden = !!item;
-  document.querySelector('.artists-page').hidden = !isArtistsIndex;
-  document.querySelector('.artist-profile-page').hidden = !isArtistProfile;
-  document.querySelector('.releases-page').hidden = !isReleasesIndex;
-  document.querySelector('.release-detail-page').hidden = !isReleaseDetail;
-  document.querySelector('.work-page').hidden = !isWorkPage;
-  document.querySelector('.events-page').hidden = !isEventsIndex;
-  document.querySelector('.event-detail-page').hidden = !isEventDetail;
-  document.querySelector('.about-page').hidden = !isAboutPage;
-  document.querySelector('.privacy-page').hidden = !isPrivacyPage;
-  document.querySelector('.contact-page').hidden = !isContactPage;
-  document.querySelector('.review-content').hidden = !item || isArtistsIndex || isArtistProfile || isReleasesIndex || isReleaseDetail || isWorkPage || isEventsIndex || isEventDetail || isAboutPage || isContactPage || isPrivacyPage;
-  document.querySelector('#review-step').textContent = item ? 'Destination preview' : '01 — Header & navigation';
-  const title = document.querySelector('#review-title');
-  if (item) title.textContent = service?.label || releaseTitle || (slug === 'artists' && serviceSlug === 'osman-meyredi' ? 'Osman Meyredi' : slug === 'events' && serviceSlug === 'junes-night' ? 'June’s Night' : item.label);
-  else title.innerHTML = 'A place for<br><em>what’s next.</em>';
-  document.querySelector('#review-description').textContent = item ? item.description : 'Explore the menu above. Each destination reveals a little more.';
-  document.querySelector('#review-note').textContent = item ? 'This destination will be designed in its scheduled phase. This review includes the homepage, Artists index, Osman Meyredi profile, Releases index, release detail, Work with us, Events index, June’s Night detail, Our Story and Contact preview.' : 'Navigation review · Page designs follow in the next stages.';
-  if (contactTopic && !isContactPage) {
-    title.textContent = contactTopic.label + ' enquiry';
-    document.querySelector('#review-description').textContent = 'Selected topic: ' + contactTopic.label + '. The Contact form will be built in Stage 16. Nothing has been submitted.';
+  if (isContact) {
+    const panel = document.getElementById(detail === 'demo' ? 'contact-demo' : 'contact-hello');
+    const options = panel.parentElement;
+    if (options.firstElementChild !== panel) options.prepend(panel);
   }
-  const backLink = document.querySelector('.back-link');
-  backLink.hidden = !item;
-  backLink.href = slug === 'artists' && serviceSlug ? '#/artists' : slug === 'releases' && serviceSlug ? '#/releases' : '#/';
-  backLink.textContent = slug === 'artists' && serviceSlug ? 'Back to artists' : slug === 'releases' && serviceSlug ? 'Back to releases' : 'Back to home';
-  if (slug === 'events' && serviceSlug) { backLink.href = '#/events'; backLink.textContent = 'Back to events'; }
-  if (slug === 'privacy') { backLink.href = '#/contact'; backLink.textContent = 'Back to contact'; }
-  if (contactTopic) { backLink.href = '#/work-with-us/' + contactTopic.slug; backLink.textContent = 'Back to ' + contactTopic.label; }
-  document.title = item ? item.label + ' — Meyredi Records navigation review' : 'Meyredi Records — homepage review';
-  if (isPrivacyPage) document.title = 'Privacy Policy · Meyredi Records';
-  if (isContactPage) document.title = 'Contact · Meyredi Records';
-  if (isAboutPage) document.title = 'Our Story · Meyredi Records';
-  if (isEventDetail) document.title = 'June’s Night · Meyredi Records';
-  if (isEventsIndex) document.title = 'Events · Meyredi Records';
-  if (isWorkPage) document.title = 'Work with us · Meyredi Records';
-  if (contactTopic && !isContactPage) document.title = contactTopic.label + ' enquiry · Meyredi Records';
-  if (isReleaseDetail) document.title = releaseTitle + ' · Meyredi Records';
-  if (isReleasesIndex) document.title = 'Releases · Meyredi Records';
-  if (isArtistProfile) document.title = 'Osman Meyredi · Meyredi Records';
-  if (isArtistsIndex) document.title = 'Artists · Meyredi Records';
-  if (location.hash.startsWith('#/')) {
-    main.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-    if (isWorkPage && service) {
-      const section = document.getElementById('work-' + service.slug);
-      section.focus({ preventScroll: true });
-      section.scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
+  for (const section of main.children) {
+    section.hidden = section !== view && !(isHome && section.classList.contains('home-sections'));
+  }
+  document.title = title ? title + ' · Meyredi Records' : 'Meyredi Records';
+
+  if (isRoute) {
+    const heading = isProductionParts ? document.getElementById('production-parts-title') : view.querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    if (isProductionParts) heading.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
+  } else if (hash) {
+    const target = document.getElementById(hash.slice(1));
+    if (target === main || target?.closest('.home-sections')) target.scrollIntoView({ block: 'start' });
   }
 }
 document.addEventListener('click', event => {
@@ -211,17 +208,17 @@ document.addEventListener('click', event => {
   if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     event.preventDefault();
     dismissDesktopDescriptions();
-    updateReviewRoute();
+    updateRoute();
   }
 });
 window.addEventListener('hashchange', () => {
   dismissDesktopDescriptions();
-  updateReviewRoute();
+  updateRoute();
 });
 window.matchMedia('(min-width: 851px)').addEventListener('change', event => {
   if (event.matches && document.body.classList.contains('menu-open')) setMenu(false, false);
 });
-updateReviewRoute();
+updateRoute();
 
 // Keep space for the overlaid header within the viewport-height hero.
 const header = document.querySelector('.site-header');

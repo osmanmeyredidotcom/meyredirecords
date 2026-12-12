@@ -1,0 +1,42 @@
+.launch-photo-credit {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: .55rem .75rem;
+  color: #4e4945;
+  font-size: .75rem;
+  font-weight: normal;
+  line-height: 1.4;
+  text-align: end;
+}
+.launch-photo-credit-inset { padding-inline: var(--gutter); }
+.launch-photo-credit-light { color: var(--paper); }
+.audience-photo figcaption { grid-column: 1 / -1; }
+.launch-event-photo { margin: 0; }
+.launch-event-photo picture { display: block; }
+
+.profile-opening:has(.profile-heading):not(:has(.profile-portrait)) {
+  grid-template-areas: "heading" "biography";
+  grid-template-columns: minmax(0, 1fr);
+}
+.work-opening:not(:has(.work-photo)),
+.about-opening:not(:has(.about-founders-photo)),
+.contact-layout,
+.privacy-layout.launch-privacy {
+  grid-template-columns: minmax(0, 1fr);
+}
+.contact-layout { gap: 2rem; }
+.contact-email-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.contact-email-options section { background: var(--stone); padding: clamp(20px, 3vw, 38px); }
+.contact-email-options h3 { font-size: clamp(24px, 2.5vw, 38px); margin: 0; }
+.contact-email-options p { line-height: 1.5; }
+.contact-email-options a { overflow-wrap: anywhere; min-height: 44px; }
+
+.launch-text-hero {
+  min-height: clamp(240px, 40vw, 410px);
+  background: var(--ink);
+}
+.production-page .service-contact .text-link { margin: .5rem 1rem; }
+@media (max-width: 640px) {
+  .contact-email-options { grid-template-columns: minmax(0, 1fr); }
+}
