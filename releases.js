@@ -39,6 +39,10 @@ const releaseCatalogue = (() => {
       "phonogram": "℗ 2026 Meyredi Records",
       "platforms": [
         [
+          "Spotify",
+          "https://open.spotify.com/track/7ugBLEmDqkoik36JmDy5KW"
+        ],
+        [
           "Apple Music",
           "https://music.apple.com/nl/album/what-the-fo-extended-version/6840632393?i=6840632394&l=en-GB"
         ],
